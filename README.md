@@ -16,12 +16,14 @@ A fullstack web application for tracking tasks and project issues, built with **
 - **JUnit 5** (Automated Unit & Service Layer Testing)
 
 ### Frontend
-- **ReactJS 18** (with **Vite**)
+- **ReactJS** (with **Vite**)
 - **Tailwind CSS** (Responsive Dashboard UI)
 - **Axios** (HTTP Client for API integration)
+- **Lucide React** (UI Icons)
 
 ### Tools & Testing
-- **Postman** (Automated API Testing Collection covering status codes, response schemas, and boundary validations)
+- **JUnit 5** (7 Service-layer positive & negative unit tests)
+- **Postman** (16 automated API test cases covering status codes, response payloads, EP & BVA validations)
 - **Maven** & **Git/GitHub**
 
 ---
@@ -80,15 +82,17 @@ mini-task-tracker/
 ### 1. Run Backend (Spring Boot)
 ```bash
 cd backend
-mvn spring-boot:run
+./mvnw spring-boot:run
+# On Windows PowerShell: .\mvnw.cmd spring-boot:run
 ```
-- The backend server will start at: `http://localhost:8080`
-- H2 Database Console: `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:mem:taskdb`, User: `sa`, Password: *empty*)
+- The backend server will start at: `http://localhost:6971`
+- H2 Database Console: `http://localhost:6971/h2-console` (JDBC URL: `jdbc:h2:mem:taskdb`, User: `sa`, Password: *empty*)
 
 ### 2. Run Automated Tests (JUnit 5)
 ```bash
 cd backend
-mvn test
+./mvnw test
+# On Windows PowerShell: .\mvnw.cmd test
 ```
 
 ### 3. Run Frontend (React + Vite)
@@ -102,7 +106,7 @@ npm run dev
 ---
 
 ## 🧪 Testing & Documentation
-- **Coding Standards:** See [docs/CODING_CONVENTIONS.md](./docs/CODING_CONVENTIONS.md)
-- **Test Cases (EP & BVA):** `docs/TEST_CASES.md`
-- **Postman Collection:** Import `docs/postman_collection.json` into Postman to execute automated API tests.
+- **Coding Standards:** [docs/CODING_CONVENTIONS.md](./docs/CODING_CONVENTIONS.md)
+- **Test Cases (EP & BVA):** [docs/TEST_CASES.md](./docs/TEST_CASES.md) — 16 API Test Cases + 7 JUnit 5 Unit Tests
+- **Postman Collection:** Import [docs/postman_collection.json](./docs/postman_collection.json) into Postman and run via **Collection Runner** to execute all 16 automated API assertions.
 

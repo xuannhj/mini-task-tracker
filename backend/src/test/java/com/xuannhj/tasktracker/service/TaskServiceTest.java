@@ -133,5 +133,37 @@ class TaskServiceTest {
         );
     }
 
+    @Test
+    @DisplayName("Test 6: Cập nhật trạng thái Task với ID không tồn tại phải ném ra ResourceNotFoundException")
+    void testUpdateTaskStatus_NotFound_ThrowsException() {
+        // [A - ARRANGE] Mã ID không tồn tại trong DB
+        Long nonExistentId = 999L;
+
+        // [A - ACT & ASSERT] Cố tình cập nhật ID ma -> phải nổ lỗi 404
+        ResourceNotFoundException exception = assertThrows(
+                ResourceNotFoundException.class,
+                () -> taskService.updateTaskStatus(nonExistentId, Status.DONE),
+                "Khẳng định: Cập nhật ID không tồn tại phải ném ra ResourceNotFoundException"
+        );
+
+        assertTrue(exception.getMessage().contains("999"));
+    }
+
+    @Test
+    @DisplayName("Test 7: Xóa Task với ID không tồn tại phải ném ra ResourceNotFoundException")
+    void testDeleteTask_NotFound_ThrowsException() {
+        // [A - ARRANGE] Mã ID không tồn tại trong DB
+        Long nonExistentId = 999L;
+
+        // [A - ACT & ASSERT] Cố tình xóa ID ma -> phải nổ lỗi 404
+        ResourceNotFoundException exception = assertThrows(
+                ResourceNotFoundException.class,
+                () -> taskService.deleteTask(nonExistentId),
+                "Khẳng định: Xóa ID không tồn tại phải ném ra ResourceNotFoundException"
+        );
+
+        assertTrue(exception.getMessage().contains("999"));
+    }
+
 
 }
