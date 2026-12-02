@@ -32,16 +32,16 @@
                   "    pm.response.to.have.status(201);",
                   "});",
                   "",
-                  "const data = pm.response.json();",
+                  "const jsonData = pm.response.json();",
                   "pm.test('Response contains auto-generated ID, TODO status, and createdAt', function () {",
-                  "    pm.expect(data.id).to.be.a('number');",
-                  "    pm.expect(data.title).to.eql('Implement Postman API tests');",
-                  "    pm.expect(data.status).to.eql('TODO');",
-                  "    pm.expect(data.priority).to.eql('HIGH');",
-                  "    pm.expect(data.createdAt).to.not.be.null;",
+                  "    pm.expect(jsonData.id).to.be.a('number');",
+                  "    pm.expect(jsonData.title).to.eql('Implement Postman API tests');",
+                  "    pm.expect(jsonData.status).to.eql('TODO');",
+                  "    pm.expect(jsonData.priority).to.eql('HIGH');",
+                  "    pm.expect(jsonData.createdAt).to.not.be.null;",
                   "});",
                   "",
-                  "pm.collectionVariables.set('taskId', data.id);"
+                  "pm.collectionVariables.set('taskId', jsonData.id);"
                 ]
               }
             }
@@ -77,10 +77,10 @@
                   "    pm.response.to.have.status(201);",
                   "});",
                   "",
-                  "const data = pm.response.json();",
+                  "const jsonData = pm.response.json();",
                   "pm.test('Priority defaults to MEDIUM and status defaults to TODO', function () {",
-                  "    pm.expect(data.priority).to.eql('MEDIUM');",
-                  "    pm.expect(data.status).to.eql('TODO');",
+                  "    pm.expect(jsonData.priority).to.eql('MEDIUM');",
+                  "    pm.expect(jsonData.status).to.eql('TODO');",
                   "});"
                 ]
               }
@@ -117,10 +117,10 @@
                   "    pm.response.to.have.status(400);",
                   "});",
                   "",
-                  "const data = pm.response.json();",
+                  "const jsonData = pm.response.json();",
                   "pm.test('ErrorResponse contains status 400 and error message', function () {",
-                  "    pm.expect(data.status).to.eql(400);",
-                  "    pm.expect(data.error).to.be.a('string').and.not.be.empty;",
+                  "    pm.expect(jsonData.status).to.eql(400);",
+                  "    pm.expect(jsonData.error).to.be.a('string').and.not.be.empty;",
                   "});"
                 ]
               }
@@ -157,10 +157,10 @@
                   "    pm.response.to.have.status(400);",
                   "});",
                   "",
-                  "const data = pm.response.json();",
+                  "const jsonData = pm.response.json();",
                   "pm.test('Whitespace-only title is rejected by @NotBlank', function () {",
-                  "    pm.expect(data.status).to.eql(400);",
-                  "    pm.expect(data.error).to.be.a('string').and.not.be.empty;",
+                  "    pm.expect(jsonData.status).to.eql(400);",
+                  "    pm.expect(jsonData.error).to.be.a('string').and.not.be.empty;",
                   "});"
                 ]
               }
@@ -197,10 +197,10 @@
                   "    pm.response.to.have.status(400);",
                   "});",
                   "",
-                  "const data = pm.response.json();",
+                  "const jsonData = pm.response.json();",
                   "pm.test('Returns validation error for minimum length boundary', function () {",
-                  "    pm.expect(data.status).to.eql(400);",
-                  "    pm.expect(data.error).to.include('3');",
+                  "    pm.expect(jsonData.status).to.eql(400);",
+                  "    pm.expect(jsonData.error).to.include('3');",
                   "});"
                 ]
               }
@@ -237,9 +237,9 @@
                   "    pm.response.to.have.status(201);",
                   "});",
                   "",
-                  "const data = pm.response.json();",
+                  "const jsonData = pm.response.json();",
                   "pm.test('Lower boundary title is saved accurately', function () {",
-                  "    pm.expect(data.title).to.eql('ABC');",
+                  "    pm.expect(jsonData.title).to.eql('ABC');",
                   "});"
                 ]
               }
@@ -276,9 +276,9 @@
                   "    pm.response.to.have.status(201);",
                   "});",
                   "",
-                  "const data = pm.response.json();",
+                  "const jsonData = pm.response.json();",
                   "pm.test('Saved title has exact length 150', function () {",
-                  "    pm.expect(data.title.length).to.eql(150);",
+                  "    pm.expect(jsonData.title.length).to.eql(150);",
                   "});"
                 ]
               }
@@ -315,10 +315,10 @@
                   "    pm.response.to.have.status(400);",
                   "});",
                   "",
-                  "const data = pm.response.json();",
+                  "const jsonData = pm.response.json();",
                   "pm.test('Returns validation error for maximum length boundary', function () {",
-                  "    pm.expect(data.status).to.eql(400);",
-                  "    pm.expect(data.error).to.include('150');",
+                  "    pm.expect(jsonData.status).to.eql(400);",
+                  "    pm.expect(jsonData.error).to.include('150');",
                   "});"
                 ]
               }
@@ -360,9 +360,9 @@
                   "    pm.response.to.have.status(200);",
                   "});",
                   "",
-                  "const data = pm.response.json();",
+                  "const jsonData = pm.response.json();",
                   "pm.test('Response is a non-empty array of tasks', function () {",
-                  "    pm.expect(data).to.be.an('array').that.is.not.empty;",
+                  "    pm.expect(jsonData).to.be.an('array').that.is.not.empty;",
                   "});"
                 ]
               }
@@ -389,10 +389,10 @@
                   "    pm.response.to.have.status(200);",
                   "});",
                   "",
-                  "const data = pm.response.json();",
+                  "const jsonData = pm.response.json();",
                   "pm.test('All returned tasks have status TODO', function () {",
-                  "    pm.expect(data).to.be.an('array').that.is.not.empty;",
-                  "    data.forEach(function (task) {",
+                  "    pm.expect(jsonData).to.be.an('array').that.is.not.empty;",
+                  "    jsonData.forEach(function (task) {",
                   "        pm.expect(task.status).to.eql('TODO');",
                   "    });",
                   "});"
@@ -427,9 +427,9 @@
                   "    pm.response.to.have.status(200);",
                   "});",
                   "",
-                  "const data = pm.response.json();",
+                  "const jsonData = pm.response.json();",
                   "pm.test('Returned task ID matches created taskId', function () {",
-                  "    pm.expect(String(data.id)).to.eql(String(pm.collectionVariables.get('taskId')));",
+                  "    pm.expect(String(jsonData.id)).to.eql(String(pm.collectionVariables.get('taskId')));",
                   "});"
                 ]
               }
@@ -456,10 +456,10 @@
                   "    pm.response.to.have.status(404);",
                   "});",
                   "",
-                  "const data = pm.response.json();",
+                  "const jsonData = pm.response.json();",
                   "pm.test('ErrorResponse mentions missing ID 999999', function () {",
-                  "    pm.expect(data.status).to.eql(404);",
-                  "    pm.expect(data.error).to.include('999999');",
+                  "    pm.expect(jsonData.status).to.eql(404);",
+                  "    pm.expect(jsonData.error).to.include('999999');",
                   "});"
                 ]
               }
@@ -491,10 +491,10 @@
                   "    pm.response.to.have.status(200);",
                   "});",
                   "",
-                  "const data = pm.response.json();",
+                  "const jsonData = pm.response.json();",
                   "pm.test('Task status updated to IN_PROGRESS', function () {",
-                  "    pm.expect(String(data.id)).to.eql(String(pm.collectionVariables.get('taskId')));",
-                  "    pm.expect(data.status).to.eql('IN_PROGRESS');",
+                  "    pm.expect(String(jsonData.id)).to.eql(String(pm.collectionVariables.get('taskId')));",
+                  "    pm.expect(jsonData.status).to.eql('IN_PROGRESS');",
                   "});"
                 ]
               }
@@ -527,10 +527,10 @@
                   "    pm.response.to.have.status(404);",
                   "});",
                   "",
-                  "const data = pm.response.json();",
+                  "const jsonData = pm.response.json();",
                   "pm.test('ErrorResponse status is 404', function () {",
-                  "    pm.expect(data.status).to.eql(404);",
-                  "    pm.expect(data.error).to.include('999999');",
+                  "    pm.expect(jsonData.status).to.eql(404);",
+                  "    pm.expect(jsonData.error).to.include('999999');",
                   "});"
                 ]
               }
@@ -587,10 +587,10 @@
                   "    pm.response.to.have.status(404);",
                   "});",
                   "",
-                  "const data = pm.response.json();",
+                  "const jsonData = pm.response.json();",
                   "pm.test('ErrorResponse status is 404', function () {",
-                  "    pm.expect(data.status).to.eql(404);",
-                  "    pm.expect(data.error).to.include('999999');",
+                  "    pm.expect(jsonData.status).to.eql(404);",
+                  "    pm.expect(jsonData.error).to.include('999999');",
                   "});"
                 ]
               }
