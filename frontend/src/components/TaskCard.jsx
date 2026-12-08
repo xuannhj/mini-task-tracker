@@ -78,7 +78,7 @@ export default function TaskCard({ task, onStatusChange, onDelete }) {
   };
 
   return (
-    <article className="group rounded-2xl border border-stone-200/90 bg-white p-4 shadow-xs transition hover:border-stone-300">
+    <article className="group min-w-0 rounded-2xl border border-stone-200/90 bg-white p-4 shadow-xs transition hover:border-stone-300">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span className="font-mono text-xs font-medium text-stone-400">
@@ -98,16 +98,16 @@ export default function TaskCard({ task, onStatusChange, onDelete }) {
         </div>
       </div>
 
-      <div className="mt-2.5">
+      <div className="mt-2.5 min-w-0">
         <h3
-          className={`text-sm font-semibold leading-snug ${
+          className={`break-words text-sm font-semibold leading-snug ${
             isDone ? 'text-stone-400 line-through' : 'text-stone-900'
           }`}
         >
           {task.title}
         </h3>
         {task.description && (
-          <p className="mt-1 text-xs leading-relaxed text-stone-500">
+          <p className="mt-1 break-words text-xs leading-relaxed text-stone-500">
             {task.description}
           </p>
         )}

@@ -174,13 +174,13 @@ export default function App() {
         )}
 
         <div className="grid gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+          <div className="min-w-0 lg:col-span-4">
             <div className="lg:sticky lg:top-6">
               <TaskForm onCreateTask={handleCreateTask} />
             </div>
           </div>
 
-          <section className="space-y-4 lg:col-span-8">
+          <section className="min-w-0 space-y-4 lg:col-span-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div
                 className="inline-flex rounded-xl border border-stone-200/90 bg-white p-1 shadow-xs"
